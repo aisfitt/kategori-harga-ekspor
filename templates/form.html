@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <title>Prediksi Kategori Harga Ekspor Sawit</title>
+</head>
+
+<body>
+  {% set kelompok = [
+  ('1', 'Produk dan Asal', ['jenis_produk', 'provinsi_asal', 'pelabuhan_ekspor']),
+  ('2', 'Tujuan Ekspor', ['negara_tujuan', 'blok_ekonomi']),
+  ('3', 'Eksportir', ['grup_eksportir', 'komitmen_eksportir'])
+  ] %}
+  {% set ket = {
+  'Low': 'Harga per ton rute ini diprediksi masuk kategori rendah (Low).',
+  'Medium': 'Harga per ton rute ini diprediksi masuk kategori menengah (Medium).',
+  'High': 'Harga per ton rute ini diprediksi masuk kategori tinggi (High).'
+  } %}
+  <div class="container">
+    <div class="banner">
+      <svg viewBox="0 0 760 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+        <defs>
+          <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b3b3c" />
+            <stop offset="0.55" stop-color="#1b7a62" />
+            <stop offset="1" stop-color="#f6c453" />
+          </linearGradient>
+          <linearGradient id="laut" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#14707a" />
+            <stop offset="1" stop-color="#082f3a" />
+          </linearGradient>
+        </defs>
+        <rect width="760" height="190" fill="url(#langit)" />
+        <circle cx="560" cy="120" r="44" fill="#ffe08a" />
+        <rect y="124" width="760" height="66" fill="url(#laut)" />
+        <g stroke="#ffe08a" stroke-width="3" stroke-linecap="round" opacity="0.55">
+          <line x1="530" y1="132" x2="590" y2="132" />
+          <line x1="540" y1="140" x2="580" y2="140" />
+          <line x1="548" y1="148" x2="574" y2="148" />
+        </g>
+        <path d="M0 126 Q60 112 140 124 L140 130 L0 130 Z" fill="#0b3a26" />
+        <path d="M70 126 Q78 100 66 70" stroke="#4a3320" stroke-width="5" fill="none" stroke-linecap="round" />
+        <g stroke="#166534" stroke-width="6" fill="none" stroke-linecap="round">
+          <path d="M66 70 Q44 52 14 62" />
+          <path d="M66 70 Q50 44 30 38" />
+          <path d="M66 70 Q70 42 84 28" />
+          <path d="M66 70 Q92 50 118 56" />
+          <path d="M66 70 Q96 66 120 80" />
+          <path d="M66 70 Q40 74 22 90" />
+        </g>
+        <circle cx="63" cy="75" r="4" fill="#f97316" />
+        <circle cx="70" cy="77" r="4" fill="#ea580c" />
+        <circle cx="66" cy="82" r="4" fill="#f97316" />
+        <g>
+          <rect x="250" y="102" width="30" height="22" fill="#f59e0b" />
+          <rect x="282" y="102" width="30" height="22" fill="#22c55e" />
+          <rect x="314" y="102" width="30" height="22" fill="#e5e7eb" />
+          <rect x="346" y="102" width="30" height="22" fill="#ef4444" />
+          <rect x="266" y="80" width="30" height="22" fill="#3b82f6" />
+          <rect x="298" y="80" width="30" height="22" fill="#f59e0b" />
+          <rect x="330" y="80" width="30" height="22" fill="#22c55e" />
+          <rect x="394" y="88" width="46" height="36" fill="#f1f5f9" />
+          <rect x="402" y="96" width="8" height="8" fill="#0f172a" />
+          <rect x="418" y="96" width="8" height="8" fill="#0f172a" />
+          <rect x="410" y="74" width="14" height="14" fill="#b91c1c" />
+          <path d="M232 124 L452 124 L432 152 L252 152 Z" fill="#0f172a" />
+          <rect x="236" y="124" width="212" height="5" fill="#b91c1c" />
+        </g>
+        <path
+          d="M0 156 Q25 148 50 156 T100 156 T150 156 T200 156 T250 156 T300 156 T350 156 T400 156 T450 156 T500 156 T550 156 T600 156 T650 156 T700 156 T760 156 L760 190 L0 190 Z"
+          fill="#0a4a58" opacity="0.9" />
+        <path
+          d="M0 170 Q25 162 50 170 T100 170 T150 170 T200 170 T250 170 T300 170 T350 170 T400 170 T450 170 T500 170 T550 170 T600 170 T650 170 T700 170 T760 170 L760 190 L0 190 Z"
+          fill="#06303b" />
+      </svg>
+    </div>
+    <div class="judul-halaman">
+      <h2>Prediksi Kategori Harga Ekspor Minyak Sawit</h2>
+      <p>Isi rute ekspornya, lalu model Decision Tree memprediksi apakah harga per ton tergolong Low, Medium, atau High.
+      </p>
+    </div>
+    <div class="isi">
+      <form action="/predict#hasil" method="POST">
+        {% for nomor, nama, daftar in kelompok %}
+        <div class="kelompok">
+          <div class="kelompok-judul"><span class="nomor">{{ nomor }}</span>{{ nama }}</div>
+          <div class="kolom-isi">
+            {% for f in daftar %}
+            <div class="field">
+              <label for="{{ f }}">{{ f.replace('_', ' ')|title }}</label>
+              <select name="{{ f }}" id="{{ f }}">
+                {% for opsi in pilihan[f] %}
+                <option value="{{ opsi }}" {% if terpilih and terpilih[f]==opsi %}selected{% endif %}>{{ opsi }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+        <button type="submit">Prediksi Kategori Harga</button>
+      </form>
+      {% if result %}
+      <div class="hasil" id="hasil">
+        <div class="hasil-judul">Hasil Prediksi</div>
+        <div class="rute">
+          <span class="titik">{{ terpilih.pelabuhan_ekspor }}</span>
+          <span class="panah">&rarr;</span>
+          <span class="titik">{{ terpilih.negara_tujuan }}</span>
+        </div>
+        <div class="detail-rute">{{ terpilih.jenis_produk }} &middot; {{ terpilih.provinsi_asal }} &middot; {{
+          terpilih.grup_eksportir }}</div>
+        <div class="skala">
+          <div class="seg low {% if result == 'Low' %}aktif{% endif %}">Low</div>
+          <div class="seg medium {% if result == 'Medium' %}aktif{% endif %}">Medium</div>
+          <div class="seg high {% if result == 'High' %}aktif{% endif %}">High</div>
+        </div>
+        <p class="ket">{{ ket[result] }}</p>
+        {% if harga_kategori %}
+        <div class="pengaruh">
+          <div class="pengaruh-judul">Rata-rata harga per kategori (USD/ton)</div>
+          <table class="tabel-harga">
+            <tr><th></th>{% for th in harga_kategori %}<th>{{ th }}</th>{% endfor %}</tr>
+            {% for k in ['Low', 'Medium', 'High'] %}
+            <tr class="{% if k == result %}aktif{% endif %}">
+              <td>{{ k }}</td>
+              {% for th in harga_kategori %}<td>${{ '{:,.0f}'.format(harga_kategori[th][k]) }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </table>
+          <p class="b-ket">Rata-rata harga per ton tiap kategori hasil K-Means (data latih 2024).</p>
+        </div>
+        {% endif %}
+        {% if alternatif is not none %}
+        <div class="pengaruh">
+          <div class="pengaruh-judul">Pelabuhan lain yang diprediksi High</div>
+          {% if alternatif %}
+          <p class="ket" style="text-align: left; margin: 0 0 8px">Dengan input lain tetap sama (asal {{ terpilih.provinsi_asal }}):</p>
+          <div class="chips">{% for p in alternatif[:8] %}<span class="chip">{{ p }}</span>{% endfor %}</div>
+          {% else %}
+          <p class="ket" style="text-align: left; margin: 0">Tidak ada pelabuhan lain untuk provinsi ini yang diprediksi High.</p>
+          {% endif %}
+        </div>
+        {% endif %}
+        <details class="pengaruh">
+          <summary class="pengaruh-judul" style="cursor: pointer; margin-bottom: 0">Lihat faktor yang paling berpengaruh pada model</summary>
+          <div style="margin-top: 12px">
+            {% for nama, persen in pengaruh %}
+            <div class="baris">
+              <span class="nama">{{ nama }}</span>
+              <span class="batang"><span style="width: {{ (persen / maks * 100)|round(1) }}%"></span></span>
+              <span class="persen">{{ persen }}%</span>
+            </div>
+            {% endfor %}
+            <p class="catatan" style="margin-top: 8px">Menggambarkan model secara keseluruhan, bukan hanya rute ini.</p>
+          </div>
+        </details>
+        <p class="catatan">Prediksi berdasarkan pola data ekspor Trase, bukan harga pasti.</p>
+      </div>
+      {% endif %}
+    </div>
+    <div class="footer">Proyek Machine Learning Kelompok 4 &middot; Data: Trase (trase.earth)</div>
+  </div>
+</body>
+
+</html>

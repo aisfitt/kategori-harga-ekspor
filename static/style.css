@@ -1,0 +1,317 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px 16px;
+  color: #2b2417;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(246, 196, 83, 0.22),
+      transparent 40%
+    ),
+    linear-gradient(160deg, #06303b, #0b3b3c 60%, #0f4a3a);
+}
+.container {
+  width: 100%;
+  max-width: 760px;
+  background: #fffaf0;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.banner svg {
+  display: block;
+  width: 100%;
+  height: 190px;
+}
+.judul-halaman {
+  text-align: center;
+  padding: 22px 32px 4px;
+}
+.judul-halaman h2 {
+  margin: 0 0 6px;
+  font-size: 1.55em;
+  color: #0b3b3c;
+}
+.judul-halaman p {
+  margin: 0;
+  color: #6b5d3f;
+  font-size: 0.95em;
+}
+.isi {
+  padding: 18px 32px 28px;
+}
+.kelompok {
+  background: white;
+  border: 1.5px solid #f0e3bd;
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  margin-bottom: 14px;
+}
+.kelompok-judul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #0b3b3c;
+}
+.nomor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f59e0b;
+  color: #3b2300;
+  font-size: 0.85em;
+}
+.kolom-isi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 14px;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8a7a52;
+}
+select,
+button {
+  font-family: inherit;
+}
+select {
+  width: 100%;
+  padding: 11px 36px 11px 12px;
+  border: 1.5px solid #ead9a8;
+  border-radius: 9px;
+  font-size: 0.9em;
+  color: #2b2417;
+  appearance: none;
+  background: #fffdf6
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a7a52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+select:hover {
+  border-color: #f59e0b;
+}
+select:focus {
+  outline: none;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+button {
+  width: 100%;
+  margin-top: 4px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1em;
+  font-weight: 700;
+  color: #3b2300;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(217, 119, 6, 0.45);
+}
+.hasil {
+  margin-top: 24px;
+  padding: 22px 22px 18px;
+  border-radius: 16px;
+  background: #0b3b3c;
+  color: #fdf3d6;
+  animation: muncul 0.4s ease;
+}
+.hasil-judul {
+  text-align: center;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f6c453;
+}
+.rute {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 1.3em;
+  font-weight: 700;
+}
+.panah {
+  color: #f6c453;
+}
+.detail-rute {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.skala {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.seg {
+  flex: 1;
+  padding: 12px 6px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(253, 243, 214, 0.45);
+}
+.seg.aktif {
+  color: white;
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.seg.low.aktif {
+  background: #0ea5e9;
+}
+.seg.medium.aktif {
+  background: #f59e0b;
+  color: #3b2300;
+}
+.seg.high.aktif {
+  background: #22c55e;
+  color: #052e16;
+}
+.ket {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.95em;
+}
+.pengaruh {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(253, 243, 214, 0.2);
+}
+.pengaruh-judul {
+  margin-bottom: 10px;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6c453;
+}
+.baris {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 0.85em;
+}
+.baris .nama {
+  width: 140px;
+  flex-shrink: 0;
+}
+.baris .batang {
+  flex: 1;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.baris .batang span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f6c453, #f59e0b);
+}
+.baris .persen {
+  width: 48px;
+  text-align: right;
+}
+.catatan {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.75em;
+  opacity: 0.65;
+}
+.footer {
+  padding: 14px;
+  text-align: center;
+  font-size: 0.78em;
+  color: #8a7a52;
+  border-top: 1px solid #f0e3bd;
+}
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .isi,
+  .judul-halaman {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .baris .nama {
+    width: 110px;
+  }
+}
+
+.tabel-harga {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+}
+.tabel-harga th,
+.tabel-harga td {
+  padding: 6px 4px;
+  text-align: right;
+}
+.tabel-harga th:first-child,
+.tabel-harga td:first-child {
+  text-align: left;
+}
+.tabel-harga th {
+  font-weight: 600;
+  opacity: 0.65;
+}
+.tabel-harga tr.aktif td {
+  color: #f6c453;
+  font-weight: 800;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #22c55e;
+  color: #052e16;
+  font-size: 0.82em;
+  font-weight: 700;
+}
